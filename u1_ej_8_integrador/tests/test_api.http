@@ -96,3 +96,58 @@ Content-Type: application/json
   "stock_minimo": 5,
   "activo": true
 }
+
+### ==========================================
+### MÓDULO: CLIENTES
+### ==========================================
+
+### 14. Crear Cliente Exitoso
+POST {{baseUrl}}/clientes/
+Content-Type: application/json
+
+{
+  "nombre": "Esteban Quito",
+  "email": "esteban@example.com",
+  "edad": 30,
+  "ingresos": 1500.50,
+  "activo": true
+}
+
+### 15. Crear Cliente - Error de Pydantic (Edad menor a 18 y email invalido)
+POST {{baseUrl}}/clientes/
+Content-Type: application/json
+
+{
+  "nombre": "A",
+  "email": "esteban_sinc_arroba",
+  "edad": 15,
+  "ingresos": 1500.50,
+  "activo": true
+}
+
+### 16. Listar Clientes (Sin filtros)
+GET {{baseUrl}}/clientes/
+
+### 17. Listar Clientes (Con Filtro por Nombre y Edad)
+GET {{baseUrl}}/clientes/?nombre=Esteban&edad_min=20&edad_max=40
+
+### 18. Detalle del Cliente
+GET {{baseUrl}}/clientes/1
+
+### 19. Evaluación de Crédito (Regla de negocio)
+GET {{baseUrl}}/clientes/1/credito
+
+### 20. Actualizar Cliente
+PUT {{baseUrl}}/clientes/1
+Content-Type: application/json
+
+{
+  "nombre": "Esteban Quito Modificado",
+  "email": "esteban.mod@example.com",
+  "edad": 31,
+  "ingresos": 2500.00,
+  "activo": true
+}
+
+### 21. Desactivar Cliente (Borrado Lógico)
+PUT {{baseUrl}}/clientes/1/desactivar
